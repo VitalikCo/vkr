@@ -1,0 +1,16 @@
+[submodule "ts2vec"]
+	path = ts2vec
+	url = https://github.com/VitalikCo/ts2vec.git
+	branch = vkr-adaptations
+[submodule "TimesURL"]
+	path = TimesURL
+	url = https://github.com/VitalikCo/TimesURL.git
+	branch = vkr-adaptations
+[submodule "TimeDART"]
+	path = TimeDART
+	url = https://github.com/VitalikCo/TimeDART.git
+	branch = vkr-adaptations
+[submodule "mantis"]
+	path = mantis
+	url = https://github.com/VitalikCo/mantis.git
+	branch = vkr-adaptations
