@@ -36,10 +36,11 @@ vkr/
 ├── TimeDART/     # Git submodule
 ├── mantis/       # Git submodule
 │
-├── notebooks/    # Research notebooks
-├── experiments/  # Experiment configurations and scripts
-├── scripts/      # Utility and automation scripts
+├── notebooks/    # Research notebooks (TO DO)
+├── experiments/  # Experiment configurations and scripts (TO DO)
+├── scripts/      # Utility and automation scripts (TO DO)
 │
+├── setup.sh      # Environment setup script
 ├── .gitmodules
 ├── .gitignore
 └── README.md
@@ -64,24 +65,53 @@ If the repository was cloned without submodules, initialize them with:
 git submodule update --init --recursive
 ```
 
-### 2. Python Environments
+### 2. Set Up Python Environments
 
-Each research method has its own dependencies and Python environment.
+The project uses separate Python environments for individual methods to avoid dependency conflicts between different implementations.
 
-Separate environments are used to avoid dependency conflicts between different implementations.
+Environment setup is automated using the `setup.sh` script located in the project root.
 
-- TS2Vec: independent Python environment.
-- TimesURL: independent Python environment.
-- TimeDART: Conda environment.
-- Mantis: environment managed using its own project configuration.
+First, make sure that `uv`, Conda, and Git are installed. On Ubuntu/WSL, a C compiler is also required for building some TS2Vec dependencies. It can be installed with:
 
-Environment setup instructions will be maintained separately for each method.
+```bash
+sudo apt update
+sudo apt install -y build-essential
+```
+
+Run the setup script:
+
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+The script creates and configures the following environments:
+
+- **TS2Vec:** Python 3.8, managed by uv.
+- **TimesURL:** Python 3.12, managed by uv.
+- **TimeDART:** Python 3.11, managed by Conda.
+- **Mantis:** Python 3.12, managed by uv using its `pyproject.toml` and `uv.lock`.
+- **Dataset preparation:** Python 3.12 environment with `aeon` and `scikit-learn`.
+
+Each environment is created independently inside its corresponding project directory, except for the TimeDART Conda environment.
+
+The script does not create a root-level Python environment or download datasets.
 
 ### 3. Dataset Preparation
 
 Dataset downloading and preprocessing scripts are located in `datasets/`.
 
+The project currently includes the following datasets:
+
+- BasicMotions
+- EthanolConcentration
+- FaceDetection
+- PEMS-SF
+- UWaveGestureLibrary
+
 Each dataset has its own directory containing scripts for downloading the original data and preparing method-specific input files.
+
+For detailed instructions on downloading and preprocessing the datasets, see [UEA_datasets.md](datasets/UEA_datasets.md).
 
 The generated data is stored locally and excluded from the main repository.
 
