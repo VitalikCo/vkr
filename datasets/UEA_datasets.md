@@ -193,40 +193,47 @@ datasets/<Dataset>/data/mantis/
 
 ## 5. Подготовить данные для TimeDART
 
-Для BasicMotions текущий сценарий TimeDART использует массивы, подготовленные на шаге 3 для TS2Vec/TimesURL. Затем скрипт в репозитории TimeDART раскладывает их в формат, который ожидает `Dataset_BasicMotions`:
+Для TimeDART используются данные, предварительно подготовленные для TS2Vec (раздел 3). Повторно скачивать исходные данные и выполнять стандартизацию не нужно.
+
+Переходим в репозиторий TimeDART и активируем окружение:
 
 ```bash
-cd TimeDART
+cd ~/vkr/TimeDART
 conda activate timedart
-python BasicMotions_train_val_test.py
 ```
 
-Ожидаемые файлы:
+Запускаем подготовку данных для всех пяти датасетов:
+
+```bash
+for dataset in \
+    BasicMotions \
+    EthanolConcentration \
+    FaceDetection \
+    PEMS-SF \
+    UWaveGestureLibrary
+do
+    echo "===== Preparing ${dataset} for TimeDART ====="
+    python UEA_train_val_test.py "$dataset"
+done
+```
+
+Скрипт получает название датасета, загружает файлы `X_train.npy`, `y_train.npy`, `X_test.npy`, `y_test.npy` из:
 
 ```text
-TimeDART/datasets/BasicMotions/
+vkr/datasets/<Dataset>/data/ts2vec/
+```
+
+и сохраняет подготовленные данные в:
+
+```text
+TimeDART/datasets/<Dataset>/
     train_d.npy
     train_l.npy
     test_d.npy
     test_l.npy
 ```
 
-В текущей версии `BasicMotions_train_val_test.py` путь к общим данным записан через `Path.home() / "vkr/..."`. Если проект клонирован не в `~/vkr`, этот путь нужно сделать относительным к расположению скрипта. Например:
-
-```python
-from pathlib import Path
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-TIME_DART_ROOT = Path(__file__).resolve().parent
-
-src = PROJECT_ROOT / "datasets" / "BasicMotions" / "data" / "ts2vec"
-dst = TIME_DART_ROOT / "datasets" / "BasicMotions"
-dst.mkdir(parents=True, exist_ok=True)
-```
-
-После изменения скрипта его можно запускать из любой текущей директории.
-
-Для других датасетов сначала проверьте, поддерживает ли их текущий загрузчик TimeDART и используйте соответствующий сценарий подготовки. Наличие NPY-массивов в `data/ts2vec` само по себе ещё не означает, что TimeDART автоматически распознает произвольное имя датасета.
+Пути к исходным и выходным данным определяются относительно расположения скрипта, поэтому не зависят от имени пользователя и абсолютного пути к проекту.
 
 ## 6. Проверить, что данные подготовлены
 
